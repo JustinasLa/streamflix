@@ -23,6 +23,10 @@ services:
 
   api:
     build: ./api
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/streamflix?allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: streamflix_api
+      SPRING_DATASOURCE_PASSWORD: streamflix-api-local
     depends_on:
       db:
         condition: service_healthy
