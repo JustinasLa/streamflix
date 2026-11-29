@@ -1,0 +1,48 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: streamflix
+      MYSQL_USER: streamflix_dev
+      MYSQL_PASSWORD: streamflix-dev
+      MYSQL_ROOT_PASSWORD: streamflix-root-local
+      MYSQL_ROOT_HOST: localhost
+    ports:
+      - "127.0.0.1:${STREAMFLIX_DB_PORT:-4102}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql --protocol=TCP --host=127.0.0.1 --user="$$MYSQL_USER" --database="$$MYSQL_DATABASE" --execute="SELECT 1" >/dev/null'
+      interval: 5s
+      timeout: 5s
+      start_period: 30s
+      retries: 20
+
+  api:
+    build: ./api
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${STREAMFLIX_API_PORT:-4101}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/actuator/health"]
+      interval: 5s
+      timeout: 5s
+      start_period: 15s
+      retries: 10
+
+  app:
+    build: ./app
+    depends_on:
+      api:
+        condition: service_healthy
+        restart: true
+    ports:
+      - "127.0.0.1:${STREAMFLIX_APP_PORT:-4100}:80"
+
+volumes:
+  mysql-data:
