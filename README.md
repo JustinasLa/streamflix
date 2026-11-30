@@ -1,4 +1,27 @@
-## StreamFlix
+# StreamFlix
+
+Data Processing assignment (NHL Stenden, 2026-2027): a React app, a Spring Boot API and a MySQL database, all in Docker.
+
+## Start
+
+You only Docker Desktop.
+
+```bash
+git clone https://github.com/JustinasLa/streamflix.git
+cd streamflix
+docker compose up --build
+```
+
+| What | Where |
+|---|---|
+| App | http://localhost:4100 |
+| API | http://localhost:4101/v1/titles (add `-H "Accept: application/xml"` for XML) |
+| Database | `localhost:4102`, database `streamflix`, user `streamflix_dev`, password `streamflix-dev` |
+
+Stop with `docker compose down`. To reload the test data from scratch, run `docker compose down -v` and then start again.
+If a port is already taken, set `STREAMFLIX_APP_PORT`, `STREAMFLIX_API_PORT` or `STREAMFLIX_DB_PORT` before you start.
+
+## How it works
 
 When StreamFlix starts with a fresh **MySQL** database, it runs setup scripts that add sample data. One script adds **The Clockwork Garden** as a film and links it to a minimum age of **9**. MySQL stores the film and the age rating in separate tables. A saved query called a **view** matches them and gives the application one result with the title, type, and minimum age.
 
