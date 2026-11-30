@@ -4,7 +4,7 @@ Data Processing assignment (NHL Stenden, 2026-2027): a React app, a Spring Boot 
 
 ## Start
 
-You only Docker Desktop.
+You only need Docker Desktop.
 
 ```bash
 git clone https://github.com/JustinasLa/streamflix.git
