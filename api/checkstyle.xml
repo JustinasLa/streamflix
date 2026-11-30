@@ -1,0 +1,132 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+    "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+    "https://checkstyle.org/dtds/configuration_1_3.dtd">
+
+<!--
+    NHL Stenden coding conventions
+    (https://github.com/NHL-Stenden-Emmen/coding-conventions), checked on every Maven build.
+    Each check notes the convention it enforces. Team rules from the project plan are marked "team rule".
+-->
+<module name="Checker">
+    <property name="severity" value="error"/>
+    <property name="charset" value="UTF-8"/>
+    <property name="fileExtensions" value="java"/>
+
+    <!-- One level of indentation is four spaces: no tabs. -->
+    <module name="FileTabCharacter"/>
+
+    <!-- Add a blank line before a return statement, unless it is the only line in the block. -->
+    <module name="RegexpMultiline">
+        <property name="id" value="blankLineBeforeReturn"/>
+        <property name="format" value="[^\s{]\h*\R\h*return\b"/>
+        <property name="message" value="Add a blank line before a return statement."/>
+    </module>
+
+    <module name="SuppressionSingleFilter">
+        <property name="id" value="testMethodName"/>
+        <property name="files" value="[\\/]src[\\/]main[\\/]"/>
+    </module>
+
+    <module name="TreeWalker">
+        <!-- Layout: braces on their own line, always braces, four-space indentation. -->
+        <module name="LeftCurly">
+            <property name="option" value="nl"/>
+        </module>
+        <module name="RightCurly">
+            <property name="option" value="alone"/>
+            <property name="tokens"
+                value="LITERAL_TRY, LITERAL_CATCH, LITERAL_FINALLY, LITERAL_IF, LITERAL_ELSE, LITERAL_FOR,
+                       LITERAL_WHILE, LITERAL_DO, CLASS_DEF, INTERFACE_DEF, ENUM_DEF, METHOD_DEF, CTOR_DEF,
+                       STATIC_INIT, INSTANCE_INIT, LITERAL_SWITCH"/>
+        </module>
+        <module name="NeedBraces"/>
+        <module name="Indentation">
+            <property name="basicOffset" value="4"/>
+            <property name="braceAdjustment" value="0"/>
+            <property name="caseIndent" value="4"/>
+            <property name="throwsIndent" value="4"/>
+            <property name="lineWrappingIndentation" value="4"/>
+            <property name="arrayInitIndent" value="4"/>
+        </module>
+        <module name="OneStatementPerLine"/>
+
+        <!-- Spaces: around operators, after commas, after if/while/for, none before a method's parenthesis
+             or around ++ and -. -->
+        <module name="WhitespaceAround">
+            <property name="allowEmptyConstructors" value="true"/>
+            <property name="allowEmptyMethods" value="true"/>
+            <property name="allowEmptyTypes" value="true"/>
+            <property name="allowEmptyLambdas" value="true"/>
+        </module>
+        <module name="WhitespaceAfter"/>
+        <module name="MethodParamPad"/>
+        <module name="NoWhitespaceBefore"/>
+        <module name="NoWhitespaceAfter"/>
+        <module name="ParenPad"/>
+
+        <!-- A blank line between methods and constructors. -->
+        <module name="EmptyLineSeparator">
+            <property name="allowNoEmptyLineBetweenFields" value="true"/>
+            <property name="allowMultipleEmptyLines" value="false"/>
+            <property name="allowMultipleEmptyLinesInsideClassMembers" value="false"/>
+            <property name="tokens"
+                value="PACKAGE_DEF, IMPORT, STATIC_IMPORT, CLASS_DEF, INTERFACE_DEF, ENUM_DEF, CTOR_DEF,
+                       METHOD_DEF, STATIC_INIT, INSTANCE_INIT, VARIABLE_DEF"/>
+        </module>
+
+        <!-- Fields at the top of the class, before constructors and methods. -->
+        <module name="DeclarationOrder"/>
+
+        <!-- Always prefix the class's own fields and methods with "this.". -->
+        <module name="RequireThis">
+            <property name="checkFields" value="true"/>
+            <property name="checkMethods" value="true"/>
+            <property name="validateOnlyOverlapping" value="false"/>
+        </module>
+
+        <!-- Naming: classes start with a capital, members are lowerCamelCase, constants UPPER_SNAKE_CASE,
+             root package com.nhlstenden.streamflix. -->
+        <module name="TypeName"/>
+        <module name="MethodName"/>
+        <module name="MemberName"/>
+        <module name="ParameterName"/>
+        <module name="LocalVariableName"/>
+        <module name="LambdaParameterName"/>
+        <module name="StaticVariableName"/>
+        <module name="ConstantName"/>
+        <module name="PackageName">
+            <property name="format" value="^com\.nhlstenden\.streamflix(\.[a-z][a-z0-9]*)*$"/>
+        </module>
+        <module name="AbbreviationAsWordInName">
+            <property name="allowedAbbreviationLength" value="1"/>
+        </module>
+
+        <!-- Test methods: methodThatIsBeingTested_howIsTested_expectedResult. -->
+        <module name="MatchXpath">
+            <property name="id" value="testMethodName"/>
+            <property name="query"
+                value="//METHOD_DEF[./MODIFIERS/ANNOTATION//IDENT[@text='Test' or @text='ParameterizedTest']]
+                       /IDENT[not(matches(@text, '^[a-z][a-zA-Z0-9]*_[a-z][a-zA-Z0-9]*_[a-z][a-zA-Z0-9]*$'))]"/>
+            <message key="matchxpath.match"
+                value="Name test methods methodThatIsBeingTested_howIsTested_expectedResult."/>
+        </module>
+        <module name="SuppressionXpathSingleFilter">
+            <property name="checks" value="MethodName"/>
+            <property name="query"
+                value="//METHOD_DEF[./MODIFIERS/ANNOTATION//IDENT[@text='Test' or @text='ParameterizedTest']]/IDENT"/>
+        </module>
+
+        <!-- Team rule: get/set/is accessors on models, so no Java records and no Lombok. -->
+        <module name="IllegalToken">
+            <property name="tokens" value="RECORD_DEF"/>
+            <message key="illegal.token"
+                value="Don''t use records: models need getX()/setX()/isX() accessors (team rule)."/>
+        </module>
+        <module name="IllegalImport">
+            <property name="illegalPkgs" value="lombok"/>
+        </module>
+
+        <module name="UnusedImports"/>
+    </module>
+</module>

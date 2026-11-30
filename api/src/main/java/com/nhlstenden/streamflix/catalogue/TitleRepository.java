@@ -24,6 +24,7 @@ public class TitleRepository
             String name = row.getString("name");
             String type = row.getString("title_type");
             int minimumAge = row.getInt("minimum_age");
+
             return new Title(id, name, type, minimumAge);
         });
     }
