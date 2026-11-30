@@ -2,12 +2,12 @@ package com.nhlstenden.streamflix.catalogue;
 
 public class Title
 {
-    private final long id;
+    private final int id;
     private final String name;
     private final String type;
     private final int minimumAge;
 
-    public Title(long id, String name, String type, int minimumAge)
+    public Title(int id, String name, String type, int minimumAge)
     {
         this.id = id;
         this.name = name;
@@ -15,7 +15,7 @@ public class Title
         this.minimumAge = minimumAge;
     }
 
-    public long getId()
+    public int getId()
     {
         return this.id;
     }

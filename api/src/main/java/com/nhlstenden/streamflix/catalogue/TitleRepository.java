@@ -20,7 +20,7 @@ public class TitleRepository
 
         return this.jdbcTemplate.query(sql, (row, rowNumber) ->
         {
-            long id = row.getLong("title_id");
+            int id = row.getInt("title_id");
             String name = row.getString("name");
             String type = row.getString("title_type");
             int minimumAge = row.getInt("minimum_age");
