@@ -5,15 +5,14 @@
 
 <!--
     NHL Stenden coding conventions
-    (https://github.com/NHL-Stenden-Emmen/coding-conventions), checked on every Maven build.
-    Each check notes the convention it enforces. Team rules from the project plan are marked "team rule".
+    (https://github.com/NHL-Stenden-Emmen/coding-conventions)
 -->
 <module name="Checker">
     <property name="severity" value="error"/>
     <property name="charset" value="UTF-8"/>
     <property name="fileExtensions" value="java"/>
 
-    <!-- One level of indentation is four spaces: no tabs. -->
+    <!-- One level of indentation is four spaces -->
     <module name="FileTabCharacter"/>
 
     <!-- Add a blank line before a return statement, unless it is the only line in the block. -->
@@ -51,8 +50,7 @@
         </module>
         <module name="OneStatementPerLine"/>
 
-        <!-- Spaces: around operators, after commas, after if/while/for, none before a method's parenthesis
-             or around ++ and -. -->
+        <!-- Spaces: around operators, after commas, after if/while/for, none before a methods parenthesis or around ++ and -. -->
         <module name="WhitespaceAround">
             <property name="allowEmptyConstructors" value="true"/>
             <property name="allowEmptyMethods" value="true"/>
@@ -78,15 +76,14 @@
         <!-- Fields at the top of the class, before constructors and methods. -->
         <module name="DeclarationOrder"/>
 
-        <!-- Always prefix the class's own fields and methods with "this.". -->
+        <!-- Always prefix the classes own fields and methods with "this.". -->
         <module name="RequireThis">
             <property name="checkFields" value="true"/>
             <property name="checkMethods" value="true"/>
             <property name="validateOnlyOverlapping" value="false"/>
         </module>
 
-        <!-- Naming: classes start with a capital, members are lowerCamelCase, constants UPPER_SNAKE_CASE,
-             root package com.nhlstenden.streamflix. -->
+        <!-- Naming: classes start with a capital, members are lowerCamelCase, constants UPPER_SNAKE_CASE, root package com.nhlstenden.streamflix. -->
         <module name="TypeName"/>
         <module name="MethodName"/>
         <module name="MemberName"/>
