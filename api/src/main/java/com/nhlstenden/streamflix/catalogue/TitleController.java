@@ -7,11 +7,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class TitleController
 {
-    private final TitleRepository titleRepository;
+    private final TitleService titleService;
 
-    public TitleController(TitleRepository titleRepository)
+    public TitleController(TitleService titleService)
     {
-        this.titleRepository = titleRepository;
+        this.titleService = titleService;
     }
 
     @GetMapping(value = "/v1/titles", produces = {
@@ -19,6 +19,6 @@ public class TitleController
     })
     public TitleList getTitles()
     {
-        return new TitleList(this.titleRepository.findAll());
+        return new TitleList(this.titleService.getAllTitles());
     }
 }
