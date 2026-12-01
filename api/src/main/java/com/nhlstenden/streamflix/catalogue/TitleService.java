@@ -20,6 +20,7 @@ public class TitleService
 
     public Title getTitle(int id)
     {
+<<<<<<< Updated upstream
         Title title = this.titleRepository.findById(id);
 
         if (title == null)
@@ -28,5 +29,9 @@ public class TitleService
         }
 
         return title;
+=======
+        return this.titleRepository.findById(id)
+            .orElseThrow(() -> new TitleNotFoundException(id));
+>>>>>>> Stashed changes
     }
 }
