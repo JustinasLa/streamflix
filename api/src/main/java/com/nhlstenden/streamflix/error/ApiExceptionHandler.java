@@ -1,5 +1,6 @@
 package com.nhlstenden.streamflix.error;
 
+import com.nhlstenden.streamflix.catalogue.TitleNotFoundException;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
@@ -23,6 +24,21 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler
 {
     private static final Logger LOGGER = LoggerFactory.getLogger(ApiExceptionHandler.class);
     private static final String UNEXPECTED_ERROR_DETAIL = "An unexpected error occurred.";
+
+    @ExceptionHandler(TitleNotFoundException.class)
+    public ResponseEntity<Object> handleTitleNotFoundException(TitleNotFoundException exception, WebRequest request)
+    {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+            HttpStatus.NOT_FOUND,
+            exception.getMessage());
+
+        return this.handleExceptionInternal(
+            exception,
+            problemDetail,
+            new HttpHeaders(),
+            HttpStatus.NOT_FOUND,
+            request);
+    }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Object> handleUnexpectedException(Exception exception, WebRequest request)

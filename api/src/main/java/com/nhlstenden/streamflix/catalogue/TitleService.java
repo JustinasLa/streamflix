@@ -17,4 +17,16 @@ public class TitleService
     {
         return this.titleRepository.findAll();
     }
+
+    public Title getTitle(int id)
+    {
+        Title title = this.titleRepository.findById(id);
+
+        if (title == null)
+        {
+            throw new TitleNotFoundException(id);
+        }
+
+        return title;
+    }
 }
