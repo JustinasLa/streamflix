@@ -1,5 +1,8 @@
 package com.nhlstenden.streamflix.catalogue;
 
+import com.fasterxml.jackson.annotation.JsonRootName;
+
+@JsonRootName("title")
 public class Title
 {
     private final int id;
