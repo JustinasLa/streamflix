@@ -27,6 +27,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/streamflix?allowPublicKeyRetrieval=true
       SPRING_DATASOURCE_USERNAME: streamflix_api
       SPRING_DATASOURCE_PASSWORD: streamflix-api-local
+      STREAMFLIX_JWT_SECRET: streamflix-local-9f4c7a2e8b1d6f3a5c0e9b4d7a2f8c1e
     depends_on:
       db:
         condition: service_healthy

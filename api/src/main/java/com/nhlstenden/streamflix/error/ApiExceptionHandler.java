@@ -13,6 +13,8 @@ import org.springframework.http.InvalidMediaTypeException;
 import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.util.MimeTypeUtils;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -23,6 +25,8 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 public class ApiExceptionHandler extends ResponseEntityExceptionHandler
 {
     private static final Logger LOGGER = LoggerFactory.getLogger(ApiExceptionHandler.class);
+    private static final String AUTHENTICATION_REQUIRED_DETAIL = "Authentication is required.";
+    private static final String ACCESS_DENIED_DETAIL = "You do not have permission to do this.";
     private static final String UNEXPECTED_ERROR_DETAIL = "An unexpected error occurred.";
 
     @ExceptionHandler(TitleNotFoundException.class)
@@ -37,6 +41,40 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler
             problemDetail,
             new HttpHeaders(),
             HttpStatus.NOT_FOUND,
+            request);
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<Object> handleAuthenticationException(
+        AuthenticationException exception,
+        WebRequest request)
+    {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+            HttpStatus.UNAUTHORIZED,
+            AUTHENTICATION_REQUIRED_DETAIL);
+
+        return this.handleExceptionInternal(
+            exception,
+            problemDetail,
+            new HttpHeaders(),
+            HttpStatus.UNAUTHORIZED,
+            request);
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<Object> handleAccessDeniedException(
+        AccessDeniedException exception,
+        WebRequest request)
+    {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+            HttpStatus.FORBIDDEN,
+            ACCESS_DENIED_DETAIL);
+
+        return this.handleExceptionInternal(
+            exception,
+            problemDetail,
+            new HttpHeaders(),
+            HttpStatus.FORBIDDEN,
             request);
     }
 
