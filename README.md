@@ -17,6 +17,7 @@ docker compose up --build
 | App | http://localhost:4100 |
 | API | http://localhost:4101/v1/titles (add `-H "Accept: application/xml"` for XML) |
 | Database | `localhost:4102`, database `streamflix`, user `streamflix_dev`, password `streamflix-dev` |
+| Employee logins | Same database. Junior: `junior_employee` / `streamflix-junior-local`. Mid-level: `mid_employee` / `streamflix-mid-local`. Senior: `senior_employee` / `streamflix-senior-local` |
 
 Stop with `docker compose down`. To reload the test data from scratch, run `docker compose down -v` and then start again.
 If a port is already taken, set `STREAMFLIX_APP_PORT`, `STREAMFLIX_API_PORT` or `STREAMFLIX_DB_PORT` before you start.
