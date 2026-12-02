@@ -1,11 +1,14 @@
 package com.nhlstenden.streamflix.catalogue;
 
+import com.nhlstenden.streamflix.security.SecurityConfiguration;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -21,6 +24,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.xpath;
 
 @WebMvcTest(TitleController.class)
+@Import(SecurityConfiguration.class)
+@TestPropertySource(properties = "streamflix.jwt.secret=test-secret-key-at-least-32-bytes-long")
 class TitleControllerTest
 {
     private static final Map<String, String> PROBLEM_NAMESPACES = Map.of(
