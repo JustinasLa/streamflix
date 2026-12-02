@@ -22,6 +22,18 @@ docker compose up --build
 Stop with `docker compose down`. To reload the test data from scratch, run `docker compose down -v` and then start again.
 If a port is already taken, set `STREAMFLIX_APP_PORT`, `STREAMFLIX_API_PORT` or `STREAMFLIX_DB_PORT` before you start.
 
+## Employee roles
+
+| Who can do what | Junior | Mid-level | Senior |
+|---|---|---|---|
+| Account status, profile details | ✓ | ✓ | ✓ |
+| Profile preferences: view and change | denied | ✓ | ✓ |
+| Activate or deactivate accounts | denied | ✓ | ✓ |
+| Subscriptions, payments, invitations | denied | denied | ✓ |
+| Full viewing history | denied | denied | ✓ |
+| Change payment status, end a subscription | denied | denied | ✓ |
+| Any table directly (password hashes, payments...) | denied | denied | denied |
+
 ## How it works
 
 When StreamFlix starts with a fresh **MySQL** database, it runs setup scripts that add sample data. One script adds **The Clockwork Garden** as a film and links it to a minimum age of **9**. MySQL stores the film and the age rating in separate tables. A saved query called a **view** matches them and gives the application one result with the title, type, and minimum age.
