@@ -17,10 +17,11 @@ docker compose up --build
 | App | http://localhost:4100 |
 | API | http://localhost:4101/v1/titles (add `-H "Accept: application/xml"` for XML) |
 | Database | `localhost:4102`, database `streamflix`, user `streamflix_dev`, password `streamflix-dev` |
+| phpMyAdmin | http://localhost:4103, log in with `streamflix_dev` / `streamflix-dev`, or an employee login to see only what that role may see |
 | Employee logins | Same database. Junior: `junior_employee` / `streamflix-junior-local`. Mid-level: `mid_employee` / `streamflix-mid-local`. Senior: `senior_employee` / `streamflix-senior-local` |
 
 Stop with `docker compose down`. To reload the test data from scratch, run `docker compose down -v` and then start again.
-If a port is already taken, set `STREAMFLIX_APP_PORT`, `STREAMFLIX_API_PORT` or `STREAMFLIX_DB_PORT` before you start.
+If a port is already taken, set `STREAMFLIX_APP_PORT`, `STREAMFLIX_API_PORT`, `STREAMFLIX_DB_PORT` or `STREAMFLIX_PHPMYADMIN_PORT` before you start.
 
 ## Employee roles
 
@@ -33,6 +34,18 @@ If a port is already taken, set `STREAMFLIX_APP_PORT`, `STREAMFLIX_API_PORT` or 
 | Full viewing history | denied | denied | ✓ |
 | Change payment status, end a subscription | denied | denied | ✓ |
 | Any table directly (password hashes, payments...) | denied | denied | denied |
+
+## Backups
+
+Run these in Git Bash (or any bash) while the database is running. Backups are written to `backups/` (not tracked on Git).
+
+```bash
+bash db/backup/backup.sh            # full backup, every night
+bash db/backup/backup-binlogs.sh    # copy the binary logs, every hour
+bash db/backup/restore.sh backups/full/<file>.sql.gz
+```
+
+Why this setup, and the full recovery steps (including undoing a mistake): [docs/backup-and-recovery.md](docs/backup-and-recovery.md).
 
 ## How it works
 
