@@ -38,12 +38,11 @@ public class TitleLinkController
     }
 
     @Operation(summary = "Link a genre to a title")
-    @ApiResponse(responseCode = "204", description = "Linked")
+    @ApiResponse(responseCode = "204", description = "Linked, also when it was already linked")
     @ApiResponse(responseCode = "400", description = "Invalid id, or this genre does not exist")
     @ApiResponse(responseCode = "401", description = "No valid token")
     @ApiResponse(responseCode = "403", description = "Not a content manager")
     @ApiResponse(responseCode = "404", description = "Title not found")
-    @ApiResponse(responseCode = "409", description = "Already linked to this title")
     @SecurityRequirement(name = OpenApiConfiguration.BEARER_SCHEME_NAME)
     @PutMapping(value = "/v1/titles/{titleId}/genres/{genreId}", produces = {
         MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE
@@ -82,12 +81,11 @@ public class TitleLinkController
     }
 
     @Operation(summary = "Link a viewing guideline to a title")
-    @ApiResponse(responseCode = "204", description = "Linked")
+    @ApiResponse(responseCode = "204", description = "Linked, also when it was already linked")
     @ApiResponse(responseCode = "400", description = "Invalid id, or this viewing guideline does not exist")
     @ApiResponse(responseCode = "401", description = "No valid token")
     @ApiResponse(responseCode = "403", description = "Not a content manager")
     @ApiResponse(responseCode = "404", description = "Title not found")
-    @ApiResponse(responseCode = "409", description = "Already linked to this title")
     @SecurityRequirement(name = OpenApiConfiguration.BEARER_SCHEME_NAME)
     @PutMapping(value = "/v1/titles/{titleId}/viewing-guidelines/{viewingGuidelineId}", produces = {
         MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE
@@ -130,12 +128,11 @@ public class TitleLinkController
     }
 
     @Operation(summary = "Link a quality to a title")
-    @ApiResponse(responseCode = "204", description = "Linked")
+    @ApiResponse(responseCode = "204", description = "Linked, also when it was already linked")
     @ApiResponse(responseCode = "400", description = "Invalid id, or this quality does not exist")
     @ApiResponse(responseCode = "401", description = "No valid token")
     @ApiResponse(responseCode = "403", description = "Not a content manager")
     @ApiResponse(responseCode = "404", description = "Title not found")
-    @ApiResponse(responseCode = "409", description = "Already linked to this title")
     @SecurityRequirement(name = OpenApiConfiguration.BEARER_SCHEME_NAME)
     @PutMapping(value = "/v1/titles/{titleId}/qualities/{qualityId}", produces = {
         MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE
