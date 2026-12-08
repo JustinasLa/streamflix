@@ -1,5 +1,8 @@
 package com.nhlstenden.streamflix.account;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -8,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+@Tag(name = "Authentication")
 @RestController
 public class PasswordResetController
 {
@@ -23,6 +27,9 @@ public class PasswordResetController
         this.passwordResetService = passwordResetService;
     }
 
+    @Operation(summary = "Send a password reset email")
+    @ApiResponse(responseCode = "202", description = "Sent if the account exists")
+    @ApiResponse(responseCode = "400", description = "Email is missing or invalid")
     @PostMapping(
         value = "/v1/auth/password-reset-request",
         consumes = {
@@ -40,6 +47,9 @@ public class PasswordResetController
         return new MessageResponse(RESET_REQUESTED_MESSAGE);
     }
 
+    @Operation(summary = "Set a new password with the token from the email")
+    @ApiResponse(responseCode = "200", description = "Password changed")
+    @ApiResponse(responseCode = "400", description = "Password is invalid, or the token is invalid, used or expired")
     @PostMapping(
         value = "/v1/auth/password-reset",
         consumes = {

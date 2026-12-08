@@ -37,6 +37,10 @@ public class SecurityConfiguration
         "/v1/titles", "/v1/titles/**", "/v1/seasons/**", "/v1/episodes/**"
     };
 
+    private static final String[] OPENAPI_PATHS = {
+        "/v3/api-docs", "/v3/api-docs/**", "/swagger-ui.html", "/swagger-ui/**"
+    };
+
     private final SecretKey jwtSecretKey;
 
     public SecurityConfiguration(@Value("${streamflix.jwt.secret:}") String jwtSecret)
@@ -68,6 +72,7 @@ public class SecurityConfiguration
                 .requestMatchers(HttpMethod.GET, "/actuator/health").permitAll()
                 .requestMatchers(HttpMethod.HEAD, "/actuator/health").permitAll()
                 .requestMatchers("/v1/auth/**").permitAll()
+                .requestMatchers(HttpMethod.GET, OPENAPI_PATHS).permitAll()
                 .requestMatchers(HttpMethod.GET, "/v1/titles", "/v1/titles/**", "/v1/seasons/**", "/v1/episodes/**").permitAll()
                 .requestMatchers(HttpMethod.POST, CATALOGUE_PATHS).hasRole(CONTENT_MANAGER_ROLE)
                 .requestMatchers(HttpMethod.PUT, CATALOGUE_PATHS).hasRole(CONTENT_MANAGER_ROLE)
