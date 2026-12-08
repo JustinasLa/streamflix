@@ -107,9 +107,13 @@ BEGIN
         RESIGNAL;
     END;
 
+    SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+    START TRANSACTION;
+
     SELECT COUNT(*) INTO v_account_count
     FROM accounts
-    WHERE account_id = p_account_id AND is_active = TRUE;
+    WHERE account_id = p_account_id AND is_active = TRUE
+    FOR UPDATE;
 
     SELECT COUNT(*) INTO v_type_count
     FROM subscription_types
@@ -120,10 +124,13 @@ BEGIN
     WHERE account_id = p_account_id AND end_date IS NULL;
 
     IF v_account_count = 0 THEN
+        COMMIT;
         SELECT 'ACCOUNT_NOT_FOUND' AS result, NULL AS subscription_id;
     ELSEIF v_type_count = 0 THEN
+        COMMIT;
         SELECT 'UNKNOWN_SUBSCRIPTION_TYPE' AS result, NULL AS subscription_id;
     ELSEIF v_running_count > 0 THEN
+        COMMIT;
         SELECT 'ALREADY_SUBSCRIBED' AS result, NULL AS subscription_id;
     ELSE
         SELECT DATE(created_at) + INTERVAL 7 DAY INTO v_trial_ends_on
@@ -139,8 +146,6 @@ BEGIN
         IF v_trial_ends_on > CURDATE() THEN
             SET v_first_payment_date = v_trial_ends_on;
         END IF;
-
-        START TRANSACTION;
 
         INSERT INTO subscriptions (start_date, account_id, subscription_type_id)
         VALUES (CURDATE(), p_account_id, p_subscription_type_id);
