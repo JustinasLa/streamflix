@@ -19,6 +19,7 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -116,7 +117,7 @@ class SecurityConfigurationTest
     }
 
     @Test
-    void postTitles_withValidBearerToken_passesAuthentication() throws Exception
+    void postTitles_withUserToken_returnsForbiddenProblemInJson() throws Exception
     {
         String token = this.jwtService.createToken(1, "USER");
         MockHttpServletRequestBuilder request = post("/v1/titles")
@@ -124,7 +125,23 @@ class SecurityConfigurationTest
             .accept(MediaType.APPLICATION_JSON);
 
         this.mockMvc.perform(request)
-            .andExpect(status().isMethodNotAllowed());
+            .andExpect(status().isForbidden())
+            .andExpect(jsonPath("$.status").value(403))
+            .andExpect(jsonPath("$.detail").value("You do not have permission to do this."));
+
+        verifyNoInteractions(this.titleService);
+    }
+
+    @Test
+    void deleteEpisode_withContentManagerToken_passesAuthorisation() throws Exception
+    {
+        String token = this.jwtService.createToken(2, "CONTENT_MANAGER");
+        MockHttpServletRequestBuilder request = delete("/v1/episodes/1")
+            .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+            .accept(MediaType.APPLICATION_JSON);
+
+        this.mockMvc.perform(request)
+            .andExpect(status().isNotFound());
     }
 
     @Test
