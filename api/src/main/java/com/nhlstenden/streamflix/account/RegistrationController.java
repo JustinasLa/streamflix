@@ -1,5 +1,8 @@
 package com.nhlstenden.streamflix.account;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -8,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+@Tag(name = "Authentication")
 @RestController
 public class RegistrationController
 {
@@ -25,6 +29,10 @@ public class RegistrationController
         this.registrationService = registrationService;
     }
 
+    @Operation(summary = "Create an account and send a verification email")
+    @ApiResponse(responseCode = "201", description = "Account created")
+    @ApiResponse(responseCode = "400", description = "Email or password is missing or invalid")
+    @ApiResponse(responseCode = "409", description = "This email is already registered")
     @PostMapping(
         value = "/v1/auth/register",
         consumes = {
@@ -41,6 +49,9 @@ public class RegistrationController
         return new MessageResponse(ACCOUNT_CREATED_MESSAGE);
     }
 
+    @Operation(summary = "Verify an email address with the token from the email")
+    @ApiResponse(responseCode = "200", description = "Email verified")
+    @ApiResponse(responseCode = "400", description = "Token is missing, invalid, used or expired")
     @PostMapping(
         value = "/v1/auth/verify-email",
         consumes = {
@@ -56,6 +67,9 @@ public class RegistrationController
         return new MessageResponse(EMAIL_VERIFIED_MESSAGE);
     }
 
+    @Operation(summary = "Send a new verification email")
+    @ApiResponse(responseCode = "202", description = "Sent if the account exists and is not verified yet")
+    @ApiResponse(responseCode = "400", description = "Email is missing or invalid")
     @PostMapping(
         value = "/v1/auth/verification-link",
         consumes = {

@@ -16,11 +16,14 @@ docker compose up --build
 |---|---|
 | App | http://localhost:4100 |
 | API | http://localhost:4101/v1/titles (add `-H "Accept: application/xml"` for XML) |
+| API docs (Swagger) | http://localhost:4101/swagger-ui.html. To try a protected endpoint, log in with `POST /v1/auth/login`, click **Authorize** and paste the `token` |
+| API test logins | Password `StreamFlix-test-1`. User: `user@streamflix.test`. Content manager (may add, change and delete titles): `manager@streamflix.test` |
 | Database | `localhost:4102`, database `streamflix`, user `streamflix_dev`, password `streamflix-dev` |
 | phpMyAdmin | http://localhost:4103, log in with `streamflix_dev` / `streamflix-dev`, or an employee login to see only what that role may see |
 | Employee logins | Same database. Junior: `junior_employee` / `streamflix-junior-local`. Mid-level: `mid_employee` / `streamflix-mid-local`. Senior: `senior_employee` / `streamflix-senior-local` |
 
 Stop with `docker compose down`. To reload the test data from scratch, run `docker compose down -v` and then start again.
+MySQL only runs the scripts in `db/init` on an empty database. After you pull changes to `db/init`, run `docker compose down -v` once, or the API can return 500 errors.
 If a port is already taken, set `STREAMFLIX_APP_PORT`, `STREAMFLIX_API_PORT`, `STREAMFLIX_DB_PORT` or `STREAMFLIX_PHPMYADMIN_PORT` before you start.
 
 ## Employee roles
