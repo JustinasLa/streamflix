@@ -42,8 +42,8 @@ class TitleControllerTest
     void getTitles_whenTitlesExist_returnsTitlesInJson() throws Exception
     {
         when(this.titleService.getAllTitles()).thenReturn(List.of(
-            new Title(1, "The Matrix", "film", 16),
-            new Title(2, "Dark", "series", 12)
+            new Title(1, "The Matrix", "film", 16, 5, 136, 101),
+            new Title(2, "Dark", "series", 12, 2, null, 17861)
         ));
 
         this.mockMvc.perform(get("/v1/titles").accept(MediaType.APPLICATION_JSON))
@@ -54,18 +54,24 @@ class TitleControllerTest
             .andExpect(jsonPath("$.titles[0].name").value("The Matrix"))
             .andExpect(jsonPath("$.titles[0].type").value("film"))
             .andExpect(jsonPath("$.titles[0].minimumAge").value(16))
+            .andExpect(jsonPath("$.titles[0].ageClassificationId").value(5))
+            .andExpect(jsonPath("$.titles[0].durationMinutes").value(136))
+            .andExpect(jsonPath("$.titles[0].tvmazeId").value(101))
             .andExpect(jsonPath("$.titles[1].id").value(2))
             .andExpect(jsonPath("$.titles[1].name").value("Dark"))
             .andExpect(jsonPath("$.titles[1].type").value("series"))
-            .andExpect(jsonPath("$.titles[1].minimumAge").value(12));
+            .andExpect(jsonPath("$.titles[1].minimumAge").value(12))
+            .andExpect(jsonPath("$.titles[1].ageClassificationId").value(2))
+            .andExpect(jsonPath("$.titles[1].durationMinutes").doesNotExist())
+            .andExpect(jsonPath("$.titles[1].tvmazeId").value(17861));
     }
 
     @Test
     void getTitles_whenTitlesExist_returnsTitlesInXml() throws Exception
     {
         when(this.titleService.getAllTitles()).thenReturn(List.of(
-            new Title(1, "The Matrix", "film", 16),
-            new Title(2, "Dark", "series", 12)
+            new Title(1, "The Matrix", "film", 16, 5, 136, 101),
+            new Title(2, "Dark", "series", 12, 2, null, 17861)
         ));
 
         this.mockMvc.perform(get("/v1/titles").accept(MediaType.APPLICATION_XML))
@@ -76,16 +82,21 @@ class TitleControllerTest
             .andExpect(xpath("/titles/title[1]/name").string("The Matrix"))
             .andExpect(xpath("/titles/title[1]/type").string("film"))
             .andExpect(xpath("/titles/title[1]/minimumAge").string("16"))
+            .andExpect(xpath("/titles/title[1]/ageClassificationId").string("5"))
+            .andExpect(xpath("/titles/title[1]/durationMinutes").string("136"))
+            .andExpect(xpath("/titles/title[1]/tvmazeId").string("101"))
             .andExpect(xpath("/titles/title[2]/id").string("2"))
             .andExpect(xpath("/titles/title[2]/name").string("Dark"))
             .andExpect(xpath("/titles/title[2]/type").string("series"))
-            .andExpect(xpath("/titles/title[2]/minimumAge").string("12"));
+            .andExpect(xpath("/titles/title[2]/minimumAge").string("12"))
+            .andExpect(xpath("/titles/title[2]/ageClassificationId").string("2"))
+            .andExpect(xpath("/titles/title[2]/tvmazeId").string("17861"));
     }
 
     @Test
     void getTitle_withExistingId_returnsTitleInJson() throws Exception
     {
-        when(this.titleService.getTitle(1)).thenReturn(new Title(1, "The Matrix", "film", 16));
+        when(this.titleService.getTitle(1)).thenReturn(new Title(1, "The Matrix", "film", 16, 5, 136, 101));
 
         this.mockMvc.perform(get("/v1/titles/1").accept(MediaType.APPLICATION_JSON))
             .andExpect(status().isOk())
@@ -93,13 +104,16 @@ class TitleControllerTest
             .andExpect(jsonPath("$.id").value(1))
             .andExpect(jsonPath("$.name").value("The Matrix"))
             .andExpect(jsonPath("$.type").value("film"))
-            .andExpect(jsonPath("$.minimumAge").value(16));
+            .andExpect(jsonPath("$.minimumAge").value(16))
+            .andExpect(jsonPath("$.ageClassificationId").value(5))
+            .andExpect(jsonPath("$.durationMinutes").value(136))
+            .andExpect(jsonPath("$.tvmazeId").value(101));
     }
 
     @Test
     void getTitle_withExistingId_returnsTitleInXml() throws Exception
     {
-        when(this.titleService.getTitle(1)).thenReturn(new Title(1, "The Matrix", "film", 16));
+        when(this.titleService.getTitle(1)).thenReturn(new Title(1, "The Matrix", "film", 16, 5, 136, 101));
 
         this.mockMvc.perform(get("/v1/titles/1").accept(MediaType.APPLICATION_XML))
             .andExpect(status().isOk())
@@ -107,7 +121,10 @@ class TitleControllerTest
             .andExpect(xpath("/title/id").string("1"))
             .andExpect(xpath("/title/name").string("The Matrix"))
             .andExpect(xpath("/title/type").string("film"))
-            .andExpect(xpath("/title/minimumAge").string("16"));
+            .andExpect(xpath("/title/minimumAge").string("16"))
+            .andExpect(xpath("/title/ageClassificationId").string("5"))
+            .andExpect(xpath("/title/durationMinutes").string("136"))
+            .andExpect(xpath("/title/tvmazeId").string("101"));
     }
 
     @Test

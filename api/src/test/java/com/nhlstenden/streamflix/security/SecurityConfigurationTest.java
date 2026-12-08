@@ -49,7 +49,7 @@ class SecurityConfigurationTest
     void getTitles_withoutToken_remainsPublic() throws Exception
     {
         when(this.titleService.getAllTitles()).thenReturn(List.of(
-            new Title(1, "The Matrix", "film", 16)
+            new Title(1, "The Matrix", "film", 16, 5, 136, null)
         ));
 
         this.mockMvc.perform(get("/v1/titles").accept(MediaType.APPLICATION_JSON))
@@ -61,7 +61,7 @@ class SecurityConfigurationTest
     @Test
     void getTitle_withoutToken_remainsPublic() throws Exception
     {
-        when(this.titleService.getTitle(1)).thenReturn(new Title(1, "The Matrix", "film", 16));
+        when(this.titleService.getTitle(1)).thenReturn(new Title(1, "The Matrix", "film", 16, 5, 136, null));
 
         this.mockMvc.perform(get("/v1/titles/1").accept(MediaType.APPLICATION_JSON))
             .andExpect(status().isOk())
