@@ -32,6 +32,10 @@ public class SecurityConfiguration
     private static final String HMAC_ALGORITHM = "HmacSHA256";
     private static final String ROLE_CLAIM_NAME = "role";
     private static final String ROLE_AUTHORITY_PREFIX = "ROLE_";
+    private static final String CONTENT_MANAGER_ROLE = "CONTENT_MANAGER";
+    private static final String[] CATALOGUE_PATHS = {
+        "/v1/titles", "/v1/titles/**", "/v1/seasons/**", "/v1/episodes/**"
+    };
 
     private final SecretKey jwtSecretKey;
 
@@ -64,7 +68,10 @@ public class SecurityConfiguration
                 .requestMatchers(HttpMethod.GET, "/actuator/health").permitAll()
                 .requestMatchers(HttpMethod.HEAD, "/actuator/health").permitAll()
                 .requestMatchers("/v1/auth/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/v1/titles", "/v1/titles/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/v1/titles", "/v1/titles/**", "/v1/seasons/**", "/v1/episodes/**").permitAll()
+                .requestMatchers(HttpMethod.POST, CATALOGUE_PATHS).hasRole(CONTENT_MANAGER_ROLE)
+                .requestMatchers(HttpMethod.PUT, CATALOGUE_PATHS).hasRole(CONTENT_MANAGER_ROLE)
+                .requestMatchers(HttpMethod.DELETE, CATALOGUE_PATHS).hasRole(CONTENT_MANAGER_ROLE)
                 .anyRequest().authenticated())
             .exceptionHandling(exceptions -> exceptions
                 .authenticationEntryPoint(authenticationEntryPoint)
