@@ -8,6 +8,10 @@ import ForgotPassword from './pages/auth/ForgotPassword';
 import ResetPassword from './pages/auth/ResetPassword';
 import VerifyEmail from './pages/auth/VerifyEmail';
 import Home from './pages/catalogue/Home';
+import AdminLayout from './layouts/AdminLayout';
+import ManageTitles from './pages/admin/ManageTitles';
+import ManageSeries from './pages/admin/ManageSeries';
+import ManageTitleSettings from './pages/admin/ManageTitleSettings';
 
 import ProtectedRoute from './components/ProtectedRoute';
 import GuestRoute from './components/GuestRoute';
@@ -62,15 +66,39 @@ export default function App() {
                 path="/verify-email"
                 element={<VerifyEmail />}
             />
-
+            
             <Route
                 path="/admin"
                 element={
                     <AdminRoute>
-                        <Dashboard />
+                        <AdminLayout />
                     </AdminRoute>
                 }
-            />
+            >
+                <Route
+                    index
+                    element={<Dashboard />}
+                />
+
+                <Route
+                    path="titles"
+                    element={<ManageTitles />}
+                />
+
+                <Route
+                    path="titles/:titleId/series"
+                    element={<ManageSeries />}
+                />
+
+                <Route
+                    path="titles/:titleId/settings"
+                    element={<ManageTitleSettings />}
+                />
+
+            </Route>
+
+
+
 
             <Route
                 path="*"
