@@ -1,47 +1,183 @@
 
-import { Link } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
+import { useState, useEffect } from 'react';
+import { LoaderCircle } from 'lucide-react';
+import TitleDetails from '../../components/TitleDetails';
+
+import Navbar from '../../components/Navbar';
+import HeroBanner from '../../components/HeroBanner';
+import MovieRow from '../../components/MovieRow';
+
+import titleService from '../../services/titleService';
+
+import '../../styles/catalogue.css';
 
 export default function Home() {
-    const {
-        email,
-        role,
-        isContentManager,
-        logout
-    } = useAuth();
+    const [titles, setTitles] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+
+    const [search, setSearch] = useState('');
+    const [category, setCategory] = useState('ALL');
+    const [selectedTitle, setSelectedTitle] = useState(null);
+
+    useEffect(() => {
+        let cancelled = false;
+
+        async function loadTitles() {
+            try {
+                const data = await titleService.getAllTitles();
+
+                if (!cancelled) {
+                    setTitles(data);
+                }
+            } catch {
+                if (!cancelled) {
+                    setError('Unable to load the catalogue.');
+                }
+            } finally {
+                if (!cancelled) {
+                    setLoading(false);
+                }
+            }
+        }
+
+        loadTitles();
+
+        return () => {
+            cancelled = true;
+        };
+    }, []);
+
+    const movies = titles.filter(
+        (title) => title.type === 'FILM'
+    );
+
+    const series = titles.filter(
+        (title) => title.type === 'SERIES'
+    );
+
+    const filteredTitles = titles.filter((title) => {
+        const matchesSearch = title.name
+            .toLowerCase()
+            .includes(search.trim().toLowerCase());
+
+        const matchesCategory =
+            category === 'ALL' || title.type === category;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    const featuredTitle =
+        titles.find((title) => title.name === 'Breaking Bad')
+        ?? titles[0];
+
+    const showDefaultHome =
+        category === 'ALL' && search.trim() === '';
 
     return (
-        <main style={{ padding: '40px' }}>
+        <div className="catalogue-page">
 
-            <h1>StreamFlix</h1>
+            <Navbar
+                search={search}
+                setSearch={setSearch}
+                category={category}
+                setCategory={setCategory}
+            />
 
-            <p style={{ marginTop: '20px' }}>
-                Welcome, {email}
-            </p>
+            {loading ? (
 
-            <p style={{ marginTop: '10px' }}>
-                Role: {role}
-            </p>
-
-            {isContentManager && (
-                <div style={{ marginTop: '25px' }}>
-                    <Link to="/admin">
-                        Content Manager Dashboard
-                    </Link>
+                <div className="catalogue-status">
+                    <LoaderCircle
+                        className="loading-spinner"
+                        size={42}
+                    />
+                    <p>Loading catalogue...</p>
                 </div>
+
+            ) : error ? (
+
+                <div className="catalogue-status">
+                    <p>{error}</p>
+
+                    <button
+                        className="hero-info-button"
+                        onClick={() => window.location.reload()}
+                    >
+                        Try Again
+                    </button>
+                </div>
+
+            ) : showDefaultHome ? (
+
+                <>
+                    <HeroBanner
+                        title={featuredTitle}
+                        onDetails={setSelectedTitle}
+                    />
+
+                    <main className="catalogue-content">
+
+                        <MovieRow
+                            heading="Popular on StreamFlix"
+                            titles={titles}
+                            onDetails={setSelectedTitle}
+                        />
+
+                        <MovieRow
+                            heading="Movies"
+                            titles={movies}
+                            onDetails={setSelectedTitle}
+                        />
+
+                        <MovieRow
+                            heading="TV Shows"
+                            titles={series}
+                            onDetails={setSelectedTitle}
+                        />
+
+                    </main>
+                </>
+
+            ) : (
+
+                <main className="catalogue-search-results">
+
+                    <h1>
+                        {search.trim()
+                            ? 'Search Results'
+                            : category === 'FILM'
+                                ? 'Movies'
+                                : 'TV Shows'}
+                    </h1>
+
+                    {filteredTitles.length === 0 ? (
+                        <p className="empty-catalogue">
+                            No titles found.
+                        </p>
+                    ) : (
+                        <MovieRow
+                            heading={`${filteredTitles.length} titles`}
+                            titles={filteredTitles}
+                            onDetails={setSelectedTitle}
+                        />
+                    )}
+
+                </main>
+
             )}
 
-            <button
-                onClick={logout}
-                className="auth-submit"
-                style={{
-                    width: '150px',
-                    marginTop: '20px'
-                }}
-            >
-                Sign Out
-            </button>
+            {selectedTitle && (
+                <TitleDetails
+                    key={selectedTitle.id}
+                    title={selectedTitle}
+                    onClose={() => setSelectedTitle(null)}
+                />
+            )}
 
-        </main>
+            <footer className="catalogue-footer">
+                © 2026 StreamFlix
+            </footer>
+
+        </div>
     );
 }

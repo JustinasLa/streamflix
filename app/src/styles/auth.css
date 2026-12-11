@@ -1,17 +1,21 @@
-
 .auth-page {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 
     background:
-        radial-gradient(
-            ellipse at top,
-            #290709 0%,
-            transparent 55%
+        linear-gradient(
+            rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.85)
         ),
-        #090909;
+        url('/images/backgrounds/auth-background.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #090909;
 }
+
 
 .auth-header {
     padding: 28px 5%;
