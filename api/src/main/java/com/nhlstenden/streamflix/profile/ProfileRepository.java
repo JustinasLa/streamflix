@@ -1,5 +1,8 @@
 package com.nhlstenden.streamflix.profile;
 
-public class ProfileRepository {
-    
+import java.util.List;
+
+public interface ProfileRepository
+{
+    List<Profile> findAllByAccountId(int accountId);
 }
