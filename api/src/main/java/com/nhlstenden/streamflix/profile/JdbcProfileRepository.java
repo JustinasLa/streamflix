@@ -1,3 +1,4 @@
+
 package com.nhlstenden.streamflix.profile;
 
 import java.sql.ResultSet;
@@ -31,6 +32,64 @@ public class JdbcProfileRepository implements ProfileRepository
         {
             return this.createProfile(row);
         }, accountId);
+    }
+
+    @Override
+    public int addProfile(
+        int accountId,
+        String displayName,
+        int ageClassificationId,
+        String imageUrl)
+    {
+        return this.jdbcTemplate.queryForObject(
+            "CALL add_profile(?, ?, ?, ?)",
+            (row, rowNumber) ->
+            {
+                String result = row.getString("result");
+
+                if (!"OK".equals(result))
+                {
+                    throw new IllegalArgumentException(result);
+                }
+
+                return row.getInt("profile_id");
+            },
+            accountId,
+            displayName,
+            ageClassificationId,
+            imageUrl);
+    }
+
+    @Override
+    public boolean updateProfile(
+        int accountId,
+        int profileId,
+        String displayName,
+        int ageClassificationId,
+        String imageUrl)
+    {
+        String result = this.jdbcTemplate.queryForObject(
+            "CALL update_profile(?, ?, ?, ?, ?)",
+            (row, rowNumber) -> row.getString("result"),
+            accountId,
+            profileId,
+            displayName,
+            ageClassificationId,
+            imageUrl);
+
+        return "OK".equals(result);
+    }
+
+    @Override
+    public boolean deleteProfile(int accountId, int profileId)
+    {
+        String result = this.jdbcTemplate.queryForObject(
+            "CALL delete_profile(?, ?)",
+            (row, rowNumber) -> row.getString("result"),
+            accountId,
+            profileId);
+
+        return "OK".equals(result);
     }
 
     private Profile createProfile(ResultSet row) throws SQLException
